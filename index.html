@@ -5,42 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Navdurga Trading Co.</title>
 <style>
-body {
-  font-family: Arial;
-  background: #101827;
-  color: white;
-  margin: 0;
-  padding: 20px;
-}
-h1 { color: #f5c76a; }
-input {
-  padding: 14px;
-  width: 90%;
-  border-radius: 10px;
-}
-.product {
-  background: #243247;
-  padding: 18px;
-  margin-top: 15px;
-  border-radius: 12px;
-}
+body{margin:0;padding:20px;background:#080d1c;color:white;font-family:Arial}
+h1{text-align:center;color:#e8b957}
+header{text-align:center;padding:20px 0}
+input{box-sizing:border-box;width:100%;padding:15px;border-radius:12px;border:0;font-size:16px}
+.card{background:#17243a;padding:20px;margin:15px 0;border-radius:15px;border:1px solid #35445c}
+.card h2{color:#f1c66d}
+button{background:#d6a747;color:#111;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}
+.details{display:none;margin-top:15px;color:#ddd}
+footer{text-align:center;color:#aaa;padding:25px}
 </style>
 </head>
 <body>
+
+<header>
 <h1>NAVDURGA TRADING CO.</h1>
-<p>Lighting Products Catalogue</p>
-<input placeholder="Search products...">
-<div class="product">
-<h2>Spotlight</h2>
-<p>Premium lighting collection</p>
-</div>
-<div class="product">
-<h2>Flood Light</h2>
-<p>Outdoor lighting collection</p>
-</div>
-<div class="product">
-<h2>LED Bulb</h2>
-<p>Energy efficient lighting</p>
-</div>
+<p>Premium Lighting Catalogue</p>
+<p>JODHPUR</p>
+</header>
+
+<input id="search" placeholder="Search products...">
+
+<div id="products"></div>
+
+<footer>Thank you for visiting Navdurga Trading Co.</footer>
+
+<script>
+const items=[
+["Spotlight","Premium indoor lighting"],
+["Flood Light","Outdoor lighting collection"],
+["LED Bulb","Energy efficient lighting"],
+["Sturlite Lights","Modern lighting collection"],
+["NUVO Lights","Premium lighting collection"],
+["Panel Light","Modern ceiling lighting"],
+["Street Light","Outdoor street lighting"]
+];
+
+const area=document.getElementById("products");
+
+function display(query=""){
+area.innerHTML="";
+items.filter(p=>p.join(" ").toLowerCase().includes(query.toLowerCase()))
+.forEach(p=>{
+const card=document.createElement("div");
+card.className="card";
+const title=document.createElement("h2");
+title.textContent=p[0];
+const desc=document.createElement("p");
+desc.textContent=p[1];
+const btn=document.createElement("button");
+btn.textContent="View Details";
+const details=document.createElement("div");
+details.className="details";
+details.textContent=p[1]+" — Contact us for product availability and price.";
+btn.onclick=()=>{
+details.style.display=details.style.display==="block"?"none":"block";
+btn.textContent=details.style.display==="block"?"Close Details":"View Details";
+};
+card.append(title,desc,btn,details);
+area.appendChild(card);
+});
+}
+document.getElementById("search").addEventListener("input",e=>display(e.target.value));
+display();
+</script>
 </body>
 </html>
+
