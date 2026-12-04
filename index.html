@@ -1,82 +1,284 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071126">
 <title>Navdurga Trading Co.</title>
+
 <style>
-body{margin:0;padding:20px;background:#080d1c;color:white;font-family:Arial}
-h1{text-align:center;color:#e8b957}
-header{text-align:center;padding:20px 0}
-input{box-sizing:border-box;width:100%;padding:15px;border-radius:12px;border:0;font-size:16px}
-.card{background:#17243a;padding:20px;margin:15px 0;border-radius:15px;border:1px solid #35445c}
-.card h2{color:#f1c66d}
-button{background:#d6a747;color:#111;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}
-.details{display:none;margin-top:15px;color:#ddd}
-footer{text-align:center;color:#aaa;padding:25px}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#071126;
+ color:#fff;
+}
+header{
+ padding:28px 18px;
+ text-align:center;
+ background:#0d1b35;
+ border-bottom:1px solid #b88b36;
+}
+header h1{
+ color:#e6b94e;
+ font-size:25px;
+ margin:5px 0;
+}
+header p{color:#c5c9d2}
+.container{padding:18px;max-width:750px;margin:auto}
+.search{
+ width:100%;padding:15px;
+ border-radius:12px;border:1px solid #b88b36;
+ background:#17243b;color:white;font-size:16px;
+}
+.categories{
+ display:flex;gap:8px;overflow-x:auto;
+ margin:16px 0;
+}
+.categories button{
+ white-space:nowrap;background:#17243b;
+ color:white;border:1px solid #b88b36;
+ border-radius:20px;padding:10px 15px;
+}
+.categories button.active{background:#b88b36;color:#071126}
+.card{
+ background:#12213b;border:1px solid #263c5d;
+ border-radius:15px;padding:15px;margin-bottom:18px;
+}
+.card h2{color:#e6b94e;margin:12px 0}
+.product-images{
+ display:flex;gap:10px;overflow-x:auto;
+}
+.product-images img{
+ width:100%;max-width:260px;
+ height:190px;object-fit:contain;
+ background:#fff;border-radius:10px;
+}
+.description{color:#d0d5df;line-height:1.5}
+.details{
+ display:none;color:#cbd3e2;
+ padding:10px 0;
+}
+button{
+ cursor:pointer;font-size:15px;
+}
+.action{
+ display:inline-block;text-decoration:none;
+ padding:12px 15px;border-radius:9px;
+ margin:5px 4px 0 0;font-weight:bold;
+}
+.view{background:#d6aa4c;color:#101827;border:0}
+.whatsapp{background:#168c55;color:white}
+.call{background:#315d9b;color:white}
+footer{
+ text-align:center;padding:25px;color:#aab2c1;
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <h1>NAVDURGA TRADING CO.</h1>
-<p>Premium Lighting Catalogue</p>
+<p>Premium Lighting Products Catalogue</p>
 <p>JODHPUR</p>
 </header>
 
-<input id="search" placeholder="Search products...">
+<main class="container">
+<input class="search" id="search"
+placeholder="Search lighting products...">
 
+<div class="categories" id="categories"></div>
 <div id="products"></div>
+</main>
 
-<footer>Thank you for visiting Navdurga Trading Co.</footer>
+<footer>
+Thank you for visiting Navdurga Trading Co.<br>
+Premium Lighting Solutions
+</footer>
 
 <script>
-const items=[
-["Spotlight","Premium indoor lighting"],
-["Flood Light","Outdoor lighting collection"],
-["LED Bulb","Energy efficient lighting"],
-["Sturlite Lights","Modern lighting collection"],
-["NUVO Lights","Premium lighting collection"],
-["Panel Light","Modern ceiling lighting"],
-["NUVO Lights","Premium lighting collection"],
-["Panel Light","Modern ceiling lighting"],
-["Street Light","Outdoor street lighting"],
-["Wall Light","Decorative lighting"],
-["Tube Light","Indoor lighting"],
-["Down Light","Premium ceiling lighting"],
-["Garden Light","Outdoor garden lighting"],
-["Track Light","Modern display lighting"],
-["Emergency Light","Emergency lighting"],
-["High Bay Light","Industrial lighting"]
+// CHANGE THIS TO YOUR BUSINESS NUMBER
+// Include country code 91, without + or spaces.
+const BUSINESS_PHONE = "91XXXXXXXXXX";
+
+const products = [
+{
+ name:"COB Light",
+ category:"COB",
+ description:"Premium COB lighting collection",
+ images:[
+ "IMG-20261119-WA0001.jpeg",
+ "IMG-20261119-WA0003.jpeg"
+ ],
+ details:"High-quality COB lighting. Contact us for model and specifications."
+},
+{
+ name:"Spotlight",
+ category:"Indoor",
+ description:"Premium spotlight collection",
+ images:[],
+ details:"Contact us for available models and specifications."
+},
+{
+ name:"Flood Light",
+ category:"Outdoor",
+ description:"Outdoor lighting collection",
+ images:[],
+ details:"Contact us for available models and specifications."
+},
+{
+ name:"LED Bulb",
+ category:"Indoor",
+ description:"Energy efficient lighting",
+ images:[],
+ details:"Contact us for available models and specifications."
+},
+{
+ name:"Panel Light",
+ category:"Indoor",
+ description:"Modern ceiling lighting",
+ images:[],
+ details:"Contact us for available models and specifications."
+},
+{
+ name:"Street Light",
+ category:"Outdoor",
+ description:"Outdoor street lighting",
+ images:[],
+ details:"Contact us for available models and specifications."
+},
+{
+ name:"Wall Light",
+ category:"Decorative",
+ description:"Decorative lighting collection",
+ images:[],
+ details:"Contact us for available models and specifications."
+},
+{
+ name:"Tube Light",
+ category:"Indoor",
+ description:"Indoor lighting collection",
+ images:[],
+ details:"Contact us for available models and specifications."
+},
+{
+ name:"Down Light",
+ category:"Indoor",
+ description:"Premium ceiling lighting",
+ images:[],
+ details:"Contact us for available models and specifications."
+},
+{
+ name:"Garden Light",
+ category:"Outdoor",
+ description:"Outdoor garden lighting",
+ images:[],
+ details:"Contact us for available models and specifications."
+}
 ];
 
-const area=document.getElementById("products");
+const categories=["All","COB","Indoor","Outdoor","Decorative"];
+let selected="All";
 
-function display(query=""){
-area.innerHTML="";
-items.filter(p=>p.join(" ").toLowerCase().includes(query.toLowerCase()))
-.forEach(p=>{
-const card=document.createElement("div");
-card.className="card";
-const title=document.createElement("h2");
-title.textContent=p[0];
-const desc=document.createElement("p");
-desc.textContent=p[1];
-const btn=document.createElement("button");
-btn.textContent="View Details";
-const details=document.createElement("div");
-details.className="details";
-details.textContent=p[1]+" — Contact us for product availability and price.";
-btn.onclick=()=>{
-details.style.display=details.style.display==="block"?"none":"block";
-btn.textContent=details.style.display==="block"?"Close Details":"View Details";
-};
-card.append(title,desc,btn,details);
-area.appendChild(card);
-});
+function showProducts(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const area=document.getElementById("products");
+ area.innerHTML="";
+
+ const filtered=products.filter(p=>
+ (selected==="All"||p.category===selected)&&
+ (p.name+" "+p.description+" "+p.category).toLowerCase().includes(query)
+ );
+
+ if(!filtered.length){
+ area.textContent="No products found.";
+ return;
+ }
+
+ filtered.forEach(p=>{
+ const card=document.createElement("section");
+ card.className="card";
+
+ const title=document.createElement("h2");
+ title.textContent=p.name;
+ card.appendChild(title);
+
+ if(p.images.length){
+ const gallery=document.createElement("div");
+ gallery.className="product-images";
+ p.images.forEach(src=>{
+ const img=document.createElement("img");
+ img.src=src;
+ img.alt=p.name;
+ img.loading="lazy";
+ img.onerror=()=>img.style.display="none";
+ gallery.appendChild(img);
+ });
+ card.appendChild(gallery);
+ }
+
+ const desc=document.createElement("p");
+ desc.className="description";
+ desc.textContent=p.description;
+ card.appendChild(desc);
+
+ const details=document.createElement("div");
+ details.className="details";
+ details.textContent=p.details;
+ card.appendChild(details);
+
+ const view=document.createElement("button");
+ view.className="action view";
+ view.textContent="View Details";
+ view.onclick=()=>{
+ const open=details.style.display==="block";
+ details.style.display=open?"none":"block";
+ view.textContent=open?"View Details":"Hide Details";
+ };
+ card.appendChild(view);
+
+ const message=encodeURIComponent(
+ "Namaste Navdurga Trading Co., I want details about "+p.name
+ );
+ const wa=document.createElement("a");
+ wa.className="action whatsapp";
+ wa.textContent="WhatsApp Enquiry";
+ wa.href="https://wa.me/"+BUSINESS_PHONE+"?text="+message;
+ wa.target="_blank";
+ card.appendChild(wa);
+
+ const call=document.createElement("a");
+ call.className="action call";
+ call.textContent="Call Now";
+ call.href="tel:+"+BUSINESS_PHONE;
+ card.appendChild(call);9784842483
+
+ area.appendChild(card);
+ });
 }
-document.getElementById("search").addEventListener("input",e=>display(e.target.value));
-display();
+
+function showCategories(){
+ const area=document.getElementById("categories");
+ categories.forEach(c=>{
+ const btn=document.createElement("button");
+ btn.textContent=c;
+ if(c===selected)btn.classList.add("active");
+ btn.onclick=()=>{
+ selected=c;
+ showCategories();
+ showProducts();
+ };
+ area.appendChild(btn);
+ });
+}
+
+document.getElementById("search")
+.addEventListener("input",showProducts);
+
+showCategories();
+showProducts();
 </script>
 </body>
 </html>
